@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shadow Rank Workout Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="panel hero-panel">
+      <div class="hunter-card">
+        <div class="avatar" aria-hidden="true">
+          <span></span>
+        </div>
+        <div>
+          <p class="eyebrow">Daily Training System</p>
+          <h1>Shadow Rank Tracker</h1>
+          <div class="rank-row">
+            <strong id="rankLabel">E-Rank</strong>
+            <span id="levelLabel">Level 1</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="xp-block">
+        <div class="xp-meta">
+          <span id="xpText">0 / 100 XP</span>
+          <span id="nextRankText">Next rank at Level 5</span>
+        </div>
+        <div class="xp-track">
+          <div id="xpFill" class="xp-fill"></div>
+        </div>
+      </div>
+
+      <div class="stat-grid">
+        <article>
+          <span>Total XP</span>
+          <strong id="totalXp">0</strong>
+        </article>
+        <article>
+          <span>Streak</span>
+          <strong id="streak">0 days</strong>
+        </article>
+        <article>
+          <span>Completed</span>
+          <strong id="completedCount">0</strong>
+        </article>
+        <article>
+          <span>Minutes</span>
+          <strong id="minutesCount">0</strong>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel quest-panel">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Today</p>
+          <h2>Training Quests</h2>
+        </div>
+        <button id="resetDayBtn" class="ghost-btn" type="button">Reset Day</button>
+      </div>
+      <div id="questList" class="quest-list"></div>
+    </section>
+
+    <section class="panel form-panel">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Custom</p>
+          <h2>Add Workout</h2>
+        </div>
+      </div>
+      <form id="workoutForm" class="workout-form">
+        <label>
+          Workout
+          <input id="workoutName" type="text" placeholder="Bench press, run, mobility..." required>
+        </label>
+        <label>
+          Category
+          <select id="workoutCategory">
+            <option>Strength</option>
+            <option>Cardio</option>
+            <option>Core</option>
+            <option>Mobility</option>
+            <option>Recovery</option>
+          </select>
+        </label>
+        <div class="form-row">
+          <label>
+            Minutes
+            <input id="workoutMinutes" type="number" min="1" max="300" value="30" required>
+          </label>
+          <label>
+            Intensity
+            <select id="workoutIntensity">
+              <option value="1">Light</option>
+              <option value="2" selected>Normal</option>
+              <option value="3">Hard</option>
+              <option value="4">Boss Fight</option>
+            </select>
+          </label>
+        </div>
+        <button class="primary-btn" type="submit">Complete Workout</button>
+      </form>
+    </section>
+
+    <section class="panel log-panel">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Archive</p>
+          <h2>Battle Log</h2>
+        </div>
+        <button id="clearLogBtn" class="ghost-btn danger" type="button">Clear</button>
+      </div>
+      <div id="logList" class="log-list"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
